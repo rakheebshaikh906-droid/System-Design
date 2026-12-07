@@ -88,21 +88,26 @@ you design a large-scale messaging application?
 
 9.  Interview Quick Revision
 
-    Q1. What is System Design? Answer: It is the process of planning a
-    software system’s components, structure, interactions, and data flow
-    to meet its requirements.
+Q1. What is System Design?
+-> It is the process of planning a software system’s
+components, structure, interactions, and data flow
+to meet its requirements.
 
-Q2. What is LLD? Answer: LLD describes the internal implementation of a
+Q2. What is LLD?
+Answer: LLD describes the internal implementation of a
 system, including classes, objects, methods, and their relationships.
 
-Q3. What is HLD? Answer: HLD describes the overall architecture and
+Q3. What is HLD? 
+Answer: HLD describes the overall architecture and
 major components of a system, such as services, databases, and
 communication.
 
-Q4. Why is System Design needed? Answer: It helps create software that
+Q4. Why is System Design needed?
+Answer: It helps create software that
 is scalable, maintainable, reliable, secure, and efficient.
 
-Q5. Give an example of LLD. Answer: Designing a Parking Lot using
+Q5. Give an example of LLD. 
+Answer: Designing a Parking Lot using
 classes such as ParkingLot, ParkingFloor, ParkingSpot, Vehicle, Ticket,
 and Payment.
 
@@ -110,6 +115,3 @@ KEY TAKEAWAY
 
 LLD is about how the code and objects are designed. HLD is about how the
 overall system and its major components are designed.
-
-For this learning repository, begin with LLD fundamentals: OOP -> UML ->
-SOLID -> Design Patterns -> Machine Coding Problems.
