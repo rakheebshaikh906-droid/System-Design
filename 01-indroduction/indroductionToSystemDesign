@@ -1,0 +1,115 @@
+INTRODUCTION TO SYSTEM DESIGN
+
+1. What is System Design?
+
+System Design is the process of planning how a software application is
+structured and how its components work together.
+
+It defines the application’s components, their responsibilities,
+communication, data storage, and interactions.
+
+In simple words: System Design means deciding how different parts of a
+software application will work together.
+
+Example: WhatsApp - A user writes and sends a message. - The app sends
+the message to a backend server. - The server processes the message. -
+The message may be stored in a database. - The server delivers the
+message to the receiver.
+
+2. Why is System Design Important?
+
+-   Scalability: helps an application handle more users and requests.
+-   Performance: helps the application respond efficiently.
+-   Maintainability: makes software easier to update and fix.
+-   Reliability: helps the system continue working correctly.
+-   Security: helps protect users and data.
+-   Reusability: encourages reusable components.
+
+3. Main Types of System Design
+
+A. Low-Level Design (LLD) LLD focuses on the internal structure and
+implementation of a software system.
+
+It covers: - Classes and objects - Object-oriented programming (OOP) -
+Relationships between classes - SOLID principles - Design patterns - UML
+class and sequence diagrams - Method-level design and responsibilities
+
+Example: Parking Lot Management System Possible classes: - ParkingLot:
+manages the parking area. - ParkingFloor: manages parking floors. -
+ParkingSpot: represents an individual spot. - Vehicle: stores vehicle
+details. - Ticket: represents a parking ticket. - Payment: handles
+payment.
+
+B. High-Level Design (HLD) HLD focuses on the overall architecture and
+major components of a system.
+
+It covers: - Clients and servers - APIs and communication - Databases -
+Caching - Load balancing - Microservices - Scalability and availability
+
+Example: A large messaging application may use backend services,
+databases, caches, and message queues to handle many users.
+
+4. LLD vs HLD
+
+LLD: - Focus: internal code structure. - Main elements: classes,
+objects, methods, interfaces. - Typical question: How would you design a
+Parking Lot using Java classes?
+
+HLD: - Focus: overall system architecture. - Main elements: services,
+servers, databases, APIs, infrastructure. - Typical question: How would
+you design a large-scale messaging application?
+
+5. Qualities of Good Software Design
+
+-   Scalability: handles growth in users or workload.
+-   Maintainability: can be changed and fixed easily.
+-   Reliability: performs correctly over time.
+-   Performance: uses resources efficiently and responds quickly.
+-   Flexibility: can adapt to changing requirements.
+-   Reusability: components can be used in more than one place.
+
+6. A Simple LLD Design Process
+
+1.  Understand the requirements.
+
+2.  Identify the main entities.
+
+3.  Convert entities into classes where appropriate.
+
+4.  Define each class’s responsibilities.
+
+5.  Identify relationships between classes.
+
+6.  Apply suitable OOP and SOLID principles.
+
+7.  Draw a UML diagram if useful.
+
+8.  Implement and test the design.
+
+9.  Interview Quick Revision
+
+    Q1. What is System Design? Answer: It is the process of planning a
+    software system’s components, structure, interactions, and data flow
+    to meet its requirements.
+
+Q2. What is LLD? Answer: LLD describes the internal implementation of a
+system, including classes, objects, methods, and their relationships.
+
+Q3. What is HLD? Answer: HLD describes the overall architecture and
+major components of a system, such as services, databases, and
+communication.
+
+Q4. Why is System Design needed? Answer: It helps create software that
+is scalable, maintainable, reliable, secure, and efficient.
+
+Q5. Give an example of LLD. Answer: Designing a Parking Lot using
+classes such as ParkingLot, ParkingFloor, ParkingSpot, Vehicle, Ticket,
+and Payment.
+
+KEY TAKEAWAY
+
+LLD is about how the code and objects are designed. HLD is about how the
+overall system and its major components are designed.
+
+For this learning repository, begin with LLD fundamentals: OOP -> UML ->
+SOLID -> Design Patterns -> Machine Coding Problems.
