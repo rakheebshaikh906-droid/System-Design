@@ -1,0 +1,11 @@
+@startuml  car-Class
+
+class car{
+    + brand : String 
+    + model : String 
+    - enginecc : int 
+
+    + start() : void
+}
+
+@enduml
