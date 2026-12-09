@@ -1,0 +1,27 @@
+@startuml Student-Association
+class teacher {
+    - name : String
+    - employeeId : int
+    - subject : String
+
+    + teches : void
+    + setSubject(subject : String) : void
+}
+
+class Student {
+    - name : String
+    - rollNo : int
+    - marks : double
+
+    + displayDetails() : void
+    + getMarks() : double
+    + setMarks(marks : double) : void
+}
+
+teacher "1" -- "0..*" Student : teaches // they represnt simple Associaton relation
+teacher "1" o-- "0..*" Student : teaches // they represnt Aggregation relation
+teacher "1" *-- "0..*" Student : teaches // they represnt Composition relation
+
+
+
+@enduml
