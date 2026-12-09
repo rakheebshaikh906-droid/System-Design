@@ -1,0 +1,28 @@
+
+@startuml login-sequence
+
+actor User
+
+participant LoginPage
+participant AuthService
+database Database
+
+User -> LoginPage : enterCredentials()
+activate LoginPage
+
+LoginPage -> AuthService : login(username, password)
+activate AuthService
+
+AuthService -> Database : verifyCredentials()
+activate Database
+
+Database --> AuthService : authenticationResult
+deactivate Database
+
+AuthService --> LoginPage : loginResponse
+deactivate AuthService
+
+LoginPage --> User : displayResult()
+deactivate LoginPage
+
+@enduml
