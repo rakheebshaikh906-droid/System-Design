@@ -1,0 +1,51 @@
+@startuml Home-Association
+
+class home{
+    - bed : String
+    + kitchen : String
+    + rooms : int 
+    + applications : int 
+
+    + information() : void 
+}
+
+class bed{
+    + size : String
+    + color : String
+    + material : String
+
+    + information() : void 
+}
+class kitchen{
+    + size : String
+    + color : String
+    + material : String
+
+    + information() : void 
+}
+
+class cylinder{
+    + size : String
+    + color : String
+    + material : String
+
+    + information() : void 
+}
+
+class gasing{
+    + which : String 
+
+    + information() : void 
+}
+
+' inheritance 
+home <|-- bed
+home <|-- kitchen
+
+' aggregation
+kitchen "1" o-- "1" cylinder : contains
+
+' composition
+cylinder "1" *-- "1" gasing : contains?
+
+@enduml
