@@ -1,0 +1,14 @@
+
+@startuml student-class
+
+class Student {
+    - name : String
+    - rollNo : int
+    - marks : double
+
+    + displayDetails() : void
+    + getMarks() : double
+    + setMarks(marks : double) : void
+}
+
+@enduml
