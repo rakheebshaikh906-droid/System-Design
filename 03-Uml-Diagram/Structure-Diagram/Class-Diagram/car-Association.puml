@@ -1,0 +1,59 @@
+
+@startuml car-Association
+
+class Vehicle {
+    + brand : String
+    + model : String
+    - price : int
+    + start() : void
+}
+
+class Bike {
+    + cc : int
+    + gear : int
+    + display() : void
+    + setGear(gear : int) : void
+}
+
+class Car {
+    - engineCC : int
+    + display() : void
+}
+
+class Tyre {
+    + price : int
+    + variety : int
+    + quality() : void
+}
+
+class Clutch {
+    + price : int
+    + variety : int
+    + quality() : void
+}
+
+class Mechanic {
+    + name : String
+    + repair() : void
+}
+
+class ServiceCenter {
+    + name : String
+    + location : String
+}
+
+' 1. Inheritance
+Vehicle <|-- Bike
+Vehicle <|-- Car
+
+' 2. Composition
+Bike "1" *-- "2" Tyre : contains
+Bike "1" *-- "1" Clutch : contains
+
+' 3. Association
+Mechanic "1" -- "0..*" Vehicle : repairs
+
+' 4. Aggregation
+ServiceCenter "1" o-- "0..*" Mechanic : employs
+
+@enduml
