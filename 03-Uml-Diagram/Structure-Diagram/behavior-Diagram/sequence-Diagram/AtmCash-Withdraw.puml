@@ -1,0 +1,70 @@
+
+@startuml AtmCash-Withdraw
+
+actor Customer
+
+participant ATM
+participant BankServer
+participant Account
+
+Customer -> ATM : insertCard()
+activate ATM
+
+ATM --> Customer : requestPIN()
+
+Customer -> ATM : enterPIN(pin)
+
+ATM -> BankServer : verifyPIN(pin)
+activate BankServer
+
+BankServer -> Account : validatePIN(pin)
+activate Account
+
+Account --> BankServer : PINValid
+deactivate Account
+
+BankServer --> ATM : verificationResult
+deactivate BankServer
+
+ATM --> Customer : requestAmount()
+
+Customer -> ATM : enterAmount(amount)
+
+ATM -> BankServer : withdraw(amount)
+activate BankServer
+
+BankServer -> Account : checkBalance(amount)
+activate Account
+
+Account --> BankServer : balanceStatus
+deactivate Account
+
+alt Sufficient Balance
+
+    BankServer -> Account : deductAmount(amount)
+    activate Account
+
+    Account --> BankServer : amountDeducted
+    deactivate Account
+
+    BankServer --> ATM : withdrawalSuccess
+    deactivate BankServer
+
+    ATM --> Customer : dispenseCash()
+    ATM --> Customer : printReceipt()
+
+else Insufficient Balance
+
+    BankServer --> ATM : insufficientBalance
+    deactivate BankServer
+
+    ATM --> Customer : displayError()
+
+end
+
+Customer -> ATM : removeCard()
+ATM --> Customer : returnCard()
+
+deactivate ATM
+
+@enduml
