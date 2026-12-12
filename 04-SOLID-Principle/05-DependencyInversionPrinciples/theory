@@ -1,0 +1,125 @@
+DEPENDENCY INVERSION PRINCIPLE (DIP) SOLID – FIFTH PRINCIPLE
+
+1.  DEFINITION Dependency Inversion Principle states: “High-level
+    modules should not depend on low-level modules. Both should depend
+    on abstractions. Abstractions should not depend on details. Details
+    should depend on abstractions.”
+
+Simple meaning: A class that contains main business logic should not
+directly depend on a specific implementation. Both should depend on a
+common abstraction, usually an interface.
+
+2.  IMPORTANT TERMS High-level module: Main business logic. Examples:
+    Car, Notification, OrderService. Low-level module: Actual
+    implementation details. Examples: PetrolEngine, DieselEngine,
+    EmailService, SMSService. Abstraction: Common contract, usually a
+    Java interface. Examples: Engine, MessageService.
+
+3.  WRONG EXAMPLE – DIP VIOLATION
+
+class PetrolEngine { void start() { System.out.println(“Petrol engine
+started”); } }
+
+class Car { PetrolEngine engine = new PetrolEngine();
+
+    void startCar() {
+        engine.start();
+    }
+
+}
+
+Problem: - Car directly creates a PetrolEngine object. - Car is tightly
+coupled to PetrolEngine. - If we want DieselEngine, we must modify
+Car. - This makes the code less flexible.
+
+4.  CORRECT EXAMPLE – DIP FOLLOWED
+
+interface Engine { void start(); }
+
+class PetrolEngine implements Engine { public void start() {
+System.out.println(“Petrol engine started”); } }
+
+class DieselEngine implements Engine { public void start() {
+System.out.println(“Diesel engine started”); } }
+
+class Car { private Engine engine;
+
+    Car(Engine engine) {
+        this.engine = engine;
+    }
+
+    void startCar() {
+        engine.start();
+        System.out.println("Car started");
+    }
+
+}
+
+public class Main { public static void main(String[] args) { Engine
+petrol = new PetrolEngine(); Car car1 = new Car(petrol);
+car1.startCar();
+
+        Engine diesel = new DieselEngine();
+        Car car2 = new Car(diesel);
+        car2.startCar();
+    }
+
+}
+
+OUTPUT Petrol engine started Car started Diesel engine started Car
+started
+
+5.  HOW THE CORRECT CODE WORKS
+
+-   Engine is the common interface/contract.
+-   PetrolEngine and DieselEngine implement Engine.
+-   Car depends on the Engine interface, not on a specific engine class.
+-   The engine object is passed to Car through its constructor.
+-   To add ElectricEngine, create a class that implements Engine. Car
+    does not need to change.
+
+6.  DIP STRUCTURE
+
+Wrong: Car —> PetrolEngine
+
+Correct: Car —> Engine (interface) ^ | —————– | | PetrolEngine
+DieselEngine
+
+Car depends on the abstraction Engine. The concrete engine classes
+implement that abstraction.
+
+7.  DIP VS DEPENDENCY INJECTION (DI)
+
+DIP: - A design principle. - Says that high-level and low-level modules
+should depend on abstractions.
+
+DI: - A technique. - Supplies an object’s dependency from outside
+instead of creating it inside the class.
+
+Example: Car(Engine engine) receives the dependency through its
+constructor. In main(), creating new PetrolEngine() and passing it to
+Car is constructor dependency injection.
+
+Remember: DIP and DI are not the same. DI is one common way to implement
+DIP.
+
+8.  BENEFITS
+
+-   Loose coupling
+-   Easier to replace implementations
+-   Easier unit testing
+-   Better maintainability
+-   More flexibility when adding new implementations
+
+9.  INTERVIEW ANSWER Dependency Inversion Principle states that
+    high-level modules should not depend on low-level modules. Both
+    should depend on abstractions. Abstractions should not depend on
+    details; details should depend on abstractions.
+
+Example: Car does not directly depend on PetrolEngine. It depends on the
+Engine interface. PetrolEngine and DieselEngine both implement Engine.
+
+10. QUICK REVISION High-level module = Main business logic Low-level
+    module = Implementation details Abstraction = Interface / common
+    contract DIP = Depend on abstraction, not concrete implementation DI
+    = Technique for providing a dependency from outside, e.g., constructor injection
