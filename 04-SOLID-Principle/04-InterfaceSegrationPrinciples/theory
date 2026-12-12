@@ -1,0 +1,12 @@
+// Interface Segregation Principle (ISP) 
+// states that no client should be forced to depend on methods it does not use.
+//  In other words, it's better to have many small, specific interfaces rather than a large,
+//  general-purpose interface. This principle helps to reduce the impact of changes in the code
+//  and promotes a more modular and maintainable design.
+
+
+// they always say that "ISP is about creating small and specific interfaces rather than large
+//  and general-purpose ones." This means that instead of having one big interface with many
+//  methods, we should create multiple smaller interfaces that are tailored to the specific
+//  needs of different classes. This way, classes only implement the methods they actually need,
+//  which leads to a more modular and maintainable design.
