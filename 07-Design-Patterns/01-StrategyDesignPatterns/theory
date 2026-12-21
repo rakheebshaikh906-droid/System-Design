@@ -1,0 +1,50 @@
+# Strategy Design Pattern
+
+### 1. What is Strategy Pattern?
+Strategy Pattern is a **Behavioral Design Pattern** that allows us to define multiple algorithms, encapsulate each algorithm into a separate class, and switch between them at runtime.
+
+### 2. Why do we use it?
+- To avoid large if-else or switch statements.
+- To make code flexible and maintainable.
+- To add new behaviours without modifying existing code.
+- To follow the Open/Closed Principle (OCP).
+
+### 3. Main Components
+1. **Strategy Interface:** Defines a common method.
+2. **Concrete Strategies:** Different classes implement the strategy interface.
+3. **Context:** Holds a strategy reference and uses it to perform an operation.
+
+### 4. Real-Life Example
+An online shopping application supports multiple payment methods:
+- UPI Payment
+- Cash Payment
+- Card Payment
+
+All perform the same task (payment), but their implementations are different.
+
+### 5. Advantages
+- Reduces conditional statements.
+- Supports code reusability.
+- Makes adding new strategies easier.
+- Promotes loose coupling.
+- Allows runtime switching between algorithms.
+
+### 6. Disadvantages
+- Increases the number of classes.
+- Client code may need to select the appropriate strategy.
+- Not useful when there is only one simple algorithm.
+
+### 7. SOLID Connection
+- **OCP:** New strategies can be added without modifying existing context code.
+- **DIP:** Context depends on an abstraction rather than concrete strategy classes.
+- **Composition:** Context contains a reference to a strategy object.
+
+### 8. Interview Definition
+"Strategy Pattern is a behavioral design pattern that defines a family of algorithms, encapsulates each algorithm into a separate class, and makes them interchangeable at runtime."
+
+### 9. Common Use Cases
+- Payment methods
+- Different discount calculations
+- Sorting algorithms
+- Navigation and route selection
+- Compression algorithms
