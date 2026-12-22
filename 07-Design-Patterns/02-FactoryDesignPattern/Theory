@@ -1,0 +1,49 @@
+# Factory Design Pattern
+
+### 1. What is Factory Pattern?
+Factory Pattern is a **Creational Design Pattern** that provides a way to create objects without exposing the object creation logic to the client. It delegates object creation to a separate Factory class or method.
+
+### 2. Why do we use it?
+- To centralize object creation logic.
+- To avoid creating objects directly in client code.
+- To reduce dependency on concrete classes.
+- To make code easier to maintain and extend.
+
+### 3. Main Components
+1. **Product Interface:** Defines a common interface.
+2. **Concrete Products:** Classes that implement the product interface.
+3. **Factory Class:** Decides which object to create and return.
+4. **Client:** Requests an object from the factory.
+
+### 4. Real-Life Example
+A travel application supports different travel options:
+- Bike
+- Car
+- Walking
+
+The Travel Factory creates the required travel object based on user input.
+
+### 5. Advantages
+- Centralizes object creation.
+- Reduces coupling between client and concrete classes.
+- Makes object creation easier to manage.
+- Supports adding new product types.
+
+### 6. Disadvantages
+- Introduces additional classes.
+- Factory logic can become large when many product types exist.
+- Adding a new product may require modifying the factory.
+
+### 7. SOLID Connection
+- **OCP:** Factory can support extension, but a simple if-else factory may still require modification.
+- **DIP:** Client can depend on product abstractions instead of concrete classes.
+
+### 8. Interview Definition
+"Factory Design Pattern is a Creational Design Pattern that delegates object creation to a separate factory, hiding the creation logic from the client."
+
+### 9. Common Use Cases
+- Payment method creation
+- Database connection creation
+- Notification service creation (Email, SMS)
+- Different travel options
+- Different types of documents
